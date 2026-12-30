@@ -11,7 +11,7 @@
 <div id="rus-trainer-tilda-widget" class="cr-widget">
   <style>
     html {
-      font-size: 20px;
+      font-size: 20px !important;
     }
 
     #rus-trainer-tilda-widget {
@@ -262,7 +262,7 @@
       flex: 1 1 0;
       height: 100%;
       padding: 0 0.5rem;
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -603,8 +603,8 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 1.2rem 1rem 1.3rem;
-      gap: 0.5rem;
+      padding: 0.9rem 1rem 1rem;
+      gap: 0.42rem;
     }
 
     #rus-trainer-tilda-widget .cr-overlay.is-hidden {
@@ -810,7 +810,7 @@
     #rus-trainer-tilda-widget .cr-rank-diff {
       flex: 0 0 1.8rem;
       text-align: center;
-      font-size: 0.65rem;
+      font-size: 0.72rem;
       font-weight: 700;
       padding: 0.08rem 0.34rem;
       border-radius: 999px;
@@ -1109,13 +1109,13 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.62rem;
       width: 100%;
       max-width: 26rem;
       background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 0.85rem;
-      padding: 1rem 1.1rem 1.05rem;
+      padding: 0.85rem 1.1rem 0.9rem;
       box-shadow: 0 3px 14px rgba(38, 0, 140, 0.05);
       margin: 0.15rem 0 0.25rem;
     }
@@ -1132,7 +1132,7 @@
       width: 100%;
       text-align: center;
       font-family: var(--cr-font-ru);
-      font-size: 0.65rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--cr-muted);
       text-transform: uppercase;
@@ -1169,7 +1169,8 @@
     }
 
     #rus-trainer-tilda-widget .cr-setup-box .cr-name-hint {
-      margin-top: 0.3rem;
+      font-family: var(--cr-font-ru);
+      margin-top: 0.28rem;
     }
 
     #rus-trainer-tilda-widget .cr-setup-box .cr-name-input:focus {
@@ -1193,7 +1194,8 @@
     }
 
     #rus-trainer-tilda-widget .cr-setup-box .cr-diff-hint {
-      margin-top: 0.3rem;
+      font-family: var(--cr-font-ru);
+      margin-top: 0.28rem;
     }
 
     #rus-trainer-tilda-widget.state-between .cr-setup-divider,
@@ -1219,36 +1221,42 @@
     }
 
     @media (max-width: 760px) {
+      #rus-trainer-tilda-widget .cr-aspect-pills {
+        flex-direction: column;
+        height: auto;
+        border-radius: 1rem;
+        padding: 0.22rem;
+        gap: 0.22rem;
+      }
+      #rus-trainer-tilda-widget .cr-aspect-pills .cr-aspect-btn {
+        width: 100%;
+        height: 2.25rem;
+        border-radius: 999px;
+      }
+
       #rus-trainer-tilda-widget .cr-rank-row {
-        flex-wrap: wrap;
-        padding: 0.36rem 0.55rem;
-        gap: 0.18rem 0.4rem;
+        flex-wrap: nowrap;
+        padding: 0.28rem 0.5rem;
+        gap: 0.35rem;
       }
       #rus-trainer-tilda-widget .cr-rank-pos {
         flex: 0 0 1.45rem;
-        order: 1;
       }
       #rus-trainer-tilda-widget .cr-rank-name {
-        flex: 1 1 60%;
-        order: 2;
+        flex: 1 1 auto;
+        min-width: 0;
         font-weight: 700;
       }
-      #rus-trainer-tilda-widget .cr-rank-score {
-        flex: 0 0 auto;
-        order: 3;
-        min-width: 3rem;
-        text-align: right;
-      }
       #rus-trainer-tilda-widget .cr-rank-aspect {
-        order: 4;
-        margin-left: 1.85rem;
-        flex: 0 0 auto;
-        padding: 0.06rem 0.4rem;
+        display: none;
       }
       #rus-trainer-tilda-widget .cr-rank-diff {
-        order: 5;
         flex: 0 0 auto;
-        padding: 0.06rem 0.38rem;
+        padding: 0.06rem 0.35rem;
+      }
+      #rus-trainer-tilda-widget .cr-rank-score {
+        flex: 0 0 2.3rem;
+        text-align: right;
       }
 
       #rus-trainer-tilda-widget {
@@ -1376,10 +1384,9 @@
     <div class="cr-speech-bubble">
       <div class="cr-meta-line">
         <span class="cr-course-tag">CASA RUSSA A ROMA &middot; LIVELLO A1+</span>
-        <span class="cr-teacher-label">&middot; LA TUA INSEGNANTE</span>
       </div>
       <p class="cr-welcome-text">
-        Mettiamo alla prova l&rsquo;aspetto del verbo russo (imperfettivo e perfettivo). Trova le forme giuste, tieni d&rsquo;occhio l&rsquo;orsetto d&rsquo;oro (+5 punti!) e punta al bonus del round perfetto!
+        Mettiamo alla prova l&rsquo;aspetto del verbo russo (imperfettivo e perfettivo). Trova le forme giuste, tieni d&rsquo;occhio l&rsquo;orsetto d&rsquo;oro (+5 punti!) e guadagna +3 punti bonus per ogni round perfetto!
       </p>
     </div>
   </div>
@@ -1730,6 +1737,7 @@
     var score = 0;
     var errors = 0;
     var roundErrors = 0;
+    var roundHits = 0;
     var combo = 0;
     var goldSpawnedInRound = false;
     var timeLeft = ROUNDS[0].duration;
@@ -1997,7 +2005,7 @@
 
         var scoreSpan = document.createElement('span');
         scoreSpan.className = 'cr-rank-score';
-        scoreSpan.textContent = item.score + ' pt';
+        scoreSpan.textContent = String(item.score);
 
         li.appendChild(posSpan);
         li.appendChild(nameSpan);
@@ -2029,7 +2037,12 @@
       .then(function(r) { return r.json(); })
       .then(function(data) {
         if (data && data.ok) {
-          overlayTitleEl.textContent = 'Bravissimo, ' + name + '! ' + data.rank + '° posto in classifica';
+          var starsNow = getFinalStarsCount();
+          if (starsNow >= 2) {
+            overlayTitleEl.textContent = 'Bravissimo, ' + name + '! ' + data.rank + '° posto in classifica';
+          } else {
+            overlayTitleEl.textContent = 'Buon tentativo, ' + name + '!';
+          }
           renderLeaderboard(data.list || [], {
             name: name,
             score: scoreVal,
@@ -2199,6 +2212,7 @@
       });
 
       if (isCorrect) {
+        roundHits += 1;
         combo += 1;
         var pts = 1;
         var popKind = 'ok';
@@ -2408,16 +2422,27 @@
       return 'Esploratore di verbi';
     }
 
-    function renderFinalBadges() {
+    function getFinalStarsCount() {
       var totalAns = answersLog.length;
+      if (totalAns === 0) return 0;
       var correctAns = totalAns - errors;
       var acc = totalAns > 0 ? (correctAns / totalAns) : 0;
-      var starsCount = 1;
-      if (errors === 0 || (acc >= 0.85 && score >= 40)) {
-        starsCount = 3;
-      } else if (acc >= 0.65 || score >= 20) {
-        starsCount = 2;
+      if (errors === 0 || (acc >= 0.85 && score >= 40)) return 3;
+      if (acc >= 0.65 || score >= 20) return 2;
+      return 1;
+    }
+
+    function renderFinalBadges() {
+      var totalAns = answersLog.length;
+      if (totalAns === 0) {
+        finalStarsEl.style.display = 'none';
+        finalRankTitleEl.style.display = 'none';
+        medalsRowEl.innerHTML = '';
+        medalsRowEl.style.display = 'none';
+        return;
       }
+
+      var starsCount = getFinalStarsCount();
       var starsStr = '';
       for (var s = 0; s < 3; s++) {
         starsStr += (s < starsCount ? '★' : '☆');
@@ -2476,6 +2501,7 @@
       score = 0;
       errors = 0;
       roundErrors = 0;
+      roundHits = 0;
       combo = 0;
       goldSpawnedInRound = true;
       answersLog = [];
@@ -2551,6 +2577,7 @@
       aspectChosen = false;
       combo = 0;
       roundErrors = 0;
+      roundHits = 0;
       root.classList.remove('is-playing');
       setWidgetState('start');
       pauseBtnEl.textContent = 'Pausa';
@@ -2619,7 +2646,7 @@
       holeStates.forEach(hideHole);
       playTone('win');
 
-      var isPerfect = (roundErrors === 0);
+      var isPerfect = (roundErrors === 0 && roundHits >= 1);
       if (isPerfect) {
         score += 3;
         perfectBadgeEl.textContent = 'Round perfetto! +3 pt bonus';
@@ -2632,7 +2659,17 @@
         root.classList.remove('is-playing');
         setWidgetState('final');
         setOverlayBear(BEAR_OK_URL);
-        overlayTitleEl.textContent = 'Bravissimo, ' + playerName + '!';
+        perfectBadgeEl.style.display = 'none';
+
+        var totalAnsFinal = answersLog.length;
+        var starsFinal = getFinalStarsCount();
+        if (totalAnsFinal === 0) {
+          overlayTitleEl.textContent = 'Riprova cliccando i verbi';
+        } else if (starsFinal <= 1) {
+          overlayTitleEl.textContent = 'Buon tentativo, ' + playerName + '!';
+        } else {
+          overlayTitleEl.textContent = 'Bravissimo, ' + playerName + '!';
+        }
         overlayTitleEl.style.display = 'block';
 
         var aspLabel = gameAspect === 'NSV' ? 'НСВ' : 'СВ';
@@ -2664,8 +2701,10 @@
 
         renderAnswersReview();
         setOverlayVisible(true);
-        if (!isReviewMode) {
+        if (!isReviewMode && answersLog.length > 0) {
           submitScoreOnline(playerName, score, errors, gameAspect, difficulty);
+        } else if (!isReviewMode && answersLog.length === 0) {
+          rankBoxEl.style.display = 'none';
         }
       } else {
         roundIndex += 1;
@@ -2695,6 +2734,7 @@
       isPaused = false;
       isRunning = true;
       roundErrors = 0;
+      roundHits = 0;
       goldSpawnedInRound = false;
       pauseBtnEl.textContent = 'Pausa';
       setWidgetState('playing');
@@ -2733,6 +2773,7 @@
       errors = 0;
       combo = 0;
       roundErrors = 0;
+      roundHits = 0;
       answersLog = [];
       recentWords = [];
       caughtGold = false;
